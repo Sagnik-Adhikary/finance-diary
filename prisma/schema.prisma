@@ -1,0 +1,26 @@
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String        @id @default(uuid())
+  name          String
+  email         String        @unique
+  phone_number  String?       
+  password_hash String
+  
+  expenditures  Expenditure[] 
+}
+
+model Expenditure {
+  id               String   @id @default(uuid())
+  amount           Float    
+  currency         String   
+  category         String   
+  description      String   
+  entity           String   
+  transaction_date DateTime
+
+  userId           String
+  user             User     @relation(fields: [userId], references: [id])
+}
